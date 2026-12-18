@@ -3,7 +3,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>LIZARD BOY 🦎</title>
 
 <style>
@@ -17,8 +18,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  background:
-    radial-gradient(circle at top, #426b42, #101d16 75%);
+  background: radial-gradient(circle, #355d40, #101a13);
   font-family: monospace;
   overflow: hidden;
 }
@@ -27,21 +27,20 @@ body {
   width: 355px;
   max-width: 92vw;
   padding: 25px;
-  background: linear-gradient(145deg,#e1e0c9,#9b9b89);
+  background: linear-gradient(145deg, #e5e4ce, #a5a592);
   border-radius: 25px 25px 55px 25px;
-  box-shadow:
-    12px 15px 0 #080e0a,
-    inset -5px -5px 12px #777769,
-    inset 4px 4px 10px white;
+  box-shadow: 12px 15px 0 #080e0a,
+              inset -5px -5px 12px #777769,
+              inset 4px 4px 10px white;
 }
 
-.top-brand {
-  color: #50504b;
-  font-size: 13px;
+.brand {
+  text-align: center;
+  font-size: 14px;
   font-weight: bold;
   letter-spacing: 3px;
-  margin-bottom: 15px;
-  text-align: center;
+  color: #50504b;
+  margin-bottom: 18px;
 }
 
 .screen-frame {
@@ -53,148 +52,142 @@ body {
 
 .screen {
   height: 300px;
-  position: relative;
-  overflow: hidden;
   background: #9bbc0f;
   border: 5px solid #306230;
   color: #0f380f;
-  text-align: center;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: center;
-  padding: 12px;
+  position: relative;
+  overflow: hidden;
   box-shadow: inset 0 0 20px #587c0a;
 }
 
-.small-title {
+.screen-title {
   font-size: 12px;
   letter-spacing: 3px;
+  position: absolute;
+  top: 15px;
 }
 
-.big-lizard {
-  font-size: 65px;
-  margin-top: 15px;
+.lizard {
+  font-size: 75px;
+  margin-bottom: 12px;
   filter: drop-shadow(3px 4px 0 #587c0a);
 }
 
 #message {
-  font-size: 23px;
+  font-size: 25px;
   font-weight: 900;
-  margin-top: 10px;
+  margin: 5px;
 }
 
-.counter-box {
+.counter {
   background: #306230;
   color: #c5e86b;
-  padding: 9px 18px;
-  margin-top: 12px;
+  padding: 12px 22px;
+  margin-top: 15px;
   border-radius: 5px;
-  font-size: 17px;
+  font-size: 20px;
   font-weight: bold;
-}
-
-#collection {
-  margin-top: 12px;
-  font-size: 21px;
-  max-width: 100%;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
 }
 
 .controls {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  margin-top: 25px;
+  align-items: center;
+  margin-top: 28px;
 }
 
 .dpad {
-  width: 95px;
-  height: 65px;
   position: relative;
+  width: 85px;
+  height: 65px;
 }
 
-.dpad:before,
-.dpad:after {
+.dpad::before,
+.dpad::after {
   content: "";
   position: absolute;
-  background: #25272a;
-  border-radius: 5px;
+  background: #292929;
+  border-radius: 4px;
 }
 
-.dpad:before {
-  width: 30px;
-  height: 85px;
-  left: 32px;
-  top: -10px;
+.dpad::before {
+  width: 28px;
+  height: 75px;
+  left: 29px;
+  top: -5px;
 }
 
-.dpad:after {
-  width: 85px;
-  height: 30px;
+.dpad::after {
+  width: 75px;
+  height: 28px;
   left: 5px;
-  top: 17px;
+  top: 18px;
 }
 
-.action {
-  background: #9b173b;
+.lizard-button {
+  background: linear-gradient(145deg, #c52b50, #80132f);
   border: none;
   color: white;
+  width: 85px;
+  height: 85px;
   border-radius: 50%;
-  width: 75px;
-  height: 75px;
-  font-size: 14px;
+  font-family: monospace;
   font-weight: bold;
-  box-shadow: 0 7px 0 #541026;
+  font-size: 16px;
+  box-shadow: 0 7px 0 #4c1025;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.action:active {
+.lizard-button:active {
   transform: translateY(5px);
-  box-shadow: 0 2px 0 #541026;
+  box-shadow: 0 2px 0 #4c1025;
 }
 
-.bottom-controls {
+.bottom {
   display: flex;
   justify-content: center;
-  gap: 18px;
-  margin-top: 27px;
+  margin-top: 25px;
 }
 
 .reset {
   background: #555;
   color: white;
   border: none;
-  padding: 9px 22px;
+  padding: 10px 25px;
   border-radius: 20px;
   font-family: monospace;
   cursor: pointer;
 }
 
 .footer {
-  color: #555;
   text-align: center;
   margin-top: 18px;
+  color: #555;
   font-size: 11px;
   letter-spacing: 3px;
 }
 
 .shake {
-  animation: shake .15s;
-}
-
-@keyframes shake {
-  0%,100% {transform:translateX(0)}
-  25% {transform:translateX(-5px)}
-  75% {transform:translateX(5px)}
+  animation: shake 0.15s;
 }
 
 .pop {
-  animation: pop .25s;
+  animation: pop 0.25s;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
 }
 
 @keyframes pop {
-  50% {transform:scale(1.3) rotate(-10deg)}
+  50% { transform: scale(1.35) rotate(-10deg); }
 }
 </style>
 </head>
@@ -203,39 +196,39 @@ body {
 
 <div class="gameboy">
 
-  <div class="top-brand">
-    🦎 LIZARD BOY
-  </div>
+  <div class="brand">🦎 LIZARD BOY</div>
 
   <div class="screen-frame">
+
     <div class="screen" id="screen">
 
-      <div class="small-title">LIZARD COLLECTION</div>
+      <div class="screen-title">
+        LIZARD COLLECTION
+      </div>
 
-      <div class="big-lizard" id="mainLizard">🦎</div>
+      <div class="lizard" id="mainLizard">🦎</div>
 
       <div id="message">READY?</div>
 
-      <div class="counter-box">
+      <div class="counter">
         LIZARD: <span id="count">0</span>
       </div>
 
-      <div id="collection">NO LIZARDS YET</div>
-
     </div>
+
   </div>
 
   <div class="controls">
 
     <div class="dpad"></div>
 
-    <button class="action" onclick="pressLizard()">
+    <button class="lizard-button" onclick="pressLizard()">
       LIZARD
     </button>
 
   </div>
 
-  <div class="bottom-controls">
+  <div class="bottom">
     <button class="reset" onclick="resetGame()">
       RESET GAME
     </button>
@@ -248,55 +241,128 @@ body {
 </div>
 
 <script>
+
+// LIZARD COUNTER
 let count = 0;
 
+// REUSABLE SOUND ENGINE
+let audioContext = null;
+
+function playSound() {
+
+  try {
+
+    const AudioCtx =
+      window.AudioContext ||
+      window.webkitAudioContext;
+
+    if (!AudioCtx) return;
+
+    if (!audioContext) {
+      audioContext = new AudioCtx();
+    }
+
+    const sound = () => {
+
+      const oscillator =
+        audioContext.createOscillator();
+
+      const gain =
+        audioContext.createGain();
+
+      oscillator.type = "square";
+
+      oscillator.frequency.setValueAtTime(
+        520, audioContext.currentTime
+      );
+
+      oscillator.frequency.setValueAtTime(
+        720, audioContext.currentTime + 0.08
+      );
+
+      gain.gain.setValueAtTime(
+        0.08, audioContext.currentTime
+      );
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.001, audioContext.currentTime + 0.2
+      );
+
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+
+      oscillator.start();
+
+      oscillator.stop(
+        audioContext.currentTime + 0.2
+      );
+
+      oscillator.onended = () => {
+        oscillator.disconnect();
+        gain.disconnect();
+      };
+    };
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume().then(sound);
+    } else {
+      sound();
+    }
+
+  } catch (error) {
+    console.log("Audio error:", error);
+  }
+
+}
+
+// BUTTON FUNCTION
 function pressLizard() {
+
   count++;
 
-  document.getElementById("count").textContent = count;
-  document.getElementById("message").textContent = "LIZARD +1!";
+  document.getElementById("count").textContent =
+    count;
 
-  const lizard = document.getElementById("mainLizard");
+  document.getElementById("message").textContent =
+    "LIZARD +1!";
+
+  const lizard =
+    document.getElementById("mainLizard");
+
   lizard.classList.remove("pop");
+
   void lizard.offsetWidth;
+
   lizard.classList.add("pop");
 
-  // Show collected lizards
-  const shown = Math.min(count, 30);
-  document.getElementById("collection").textContent =
-    "🦎".repeat(shown) + (count > 30 ? " +" + (count - 30) : "");
+  const screen =
+    document.getElementById("screen");
 
-  // Screen animation
-  const screen = document.getElementById("screen");
   screen.classList.remove("shake");
+
   void screen.offsetWidth;
+
   screen.classList.add("shake");
 
-  // Retro sound
-  const audio = new AudioContext();
-  const oscillator = audio.createOscillator();
-  const gain = audio.createGain();
+  playSound();
 
-  oscillator.type = "square";
-  oscillator.frequency.value = 520;
-  gain.gain.value = 0.06;
-
-  oscillator.connect(gain);
-  gain.connect(audio.destination);
-
-  oscillator.start();
-  oscillator.stop(audio.currentTime + 0.12);
-  oscillator.onended = () => audio.close();
 }
 
+// RESET FUNCTION
 function resetGame() {
+
   count = 0;
+
   document.getElementById("count").textContent = "0";
-  document.getElementById("message").textContent = "READY?";
-  document.getElementById("collection").textContent =
-    "NO LIZARDS YET";
-  document.getElementById("mainLizard").textContent = "🦎";
+
+  document.getElementById("message").textContent =
+    "READY?";
+
+  document.getElementById("mainLizard").textContent =
+    "🦎";
+
 }
+
 </script>
 
 </body>
