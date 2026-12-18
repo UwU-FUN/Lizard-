@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIZARD MODE 🦎</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: white;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(#0005, #0009),
+    url("lizard.jpg") center/cover no-repeat;
+  filter: brightness(0.8);
+  z-index: -1;
+}
+
+.container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+h1 {
+  font-size: clamp(40px, 10vw, 85px);
+  font-weight: 900;
+  text-shadow: 4px 4px 10px black;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 20px;
+  margin-bottom: 35px;
+  text-shadow: 2px 2px 5px black;
+}
+
+button {
+  background: #baff00;
+  color: black;
+  border: 4px solid white;
+  border-radius: 60px;
+  padding: 20px 35px;
+  font-size: 22px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 0 30px #baff00;
+  transition: 0.2s;
+}
+
+button:active {
+  transform: scale(0.9);
+}
+
+#status {
+  margin-top: 25px;
+  font-size: 16px;
+  font-weight: bold;
+  text-shadow: 2px 2px 5px black;
+}
+
+.footer {
+  position: absolute;
+  bottom: 15px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+  <h1>🦎 LIZARD MODE 🦎</h1>
+  <p>ARE YOU READY FOR THE LIZARD?</p>
+
+  <button id="playButton" onclick="toggleMusic()">
+    ▶ PLAY LIZARD SONG
+  </button>
+
+  <div id="status">THE LIZARD IS WAITING...</div>
+
+  <div class="footer">
+    MADE FOR LIZARD LOVERS 🦎
+  </div>
+</div>
+
+<audio id="music" src="lizard-song.mp3" loop></audio>
+
+<script>
+const music = document.getElementById("music");
+const button = document.getElementById("playButton");
+const status = document.getElementById("status");
+
+async function toggleMusic() {
+  if (music.paused) {
+    try {
+      await music.play();
+      button.innerHTML = "⏸ STOP LIZARD SONG";
+      status.innerHTML = "🦎 THE LIZARD IS AWAKENING...";
+    } catch (error) {
+      status.innerHTML = "⚠️ CHECK YOUR SONG FILE!";
+    }
+  } else {
+    music.pause();
+    button.innerHTML = "▶ PLAY LIZARD SONG";
+    status.innerHTML = "THE LIZARD IS SLEEPING...";
+  }
+}
+</script>
+
+</body>
+</html>
