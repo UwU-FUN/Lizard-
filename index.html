@@ -537,11 +537,38 @@ function pressLizard(){
  lizardEl.classList.add("pop");
  setTimeout(()=>lizardEl.classList.remove("pop"),160);
 
- if(sound){
-  sound.pause();
-  sound.currentTime = 0;
-  sound.play().catch(()=>{});
- }
+ playLizardSound();
+}
+
+/* ================= SOUND (overlapping spam) ================= */
+const SOUND_POOL_SIZE = 8;
+const soundPool = [];
+let soundIndex = 0;
+
+for(let i = 0; i < SOUND_POOL_SIZE; i++){
+ const a = new Audio(sound.getAttribute("src"));
+ a.preload = "auto";
+ a.volume = 0.8;
+ soundPool.push(a);
+}
+
+sound.addEventListener("error",()=>{
+ toast("SOUND FILE NOT FOUND");
+});
+
+function playLizardSound(){
+ const a = soundPool[soundIndex];
+ soundIndex = (soundIndex + 1) % SOUND_POOL_SIZE;
+
+ try{
+  a.currentTime = 0;
+  // random pitch so spam clicks sound silly
+  a.preservesPitch = false;
+  a.webkitPreservesPitch = false;
+  a.playbackRate = 0.85 + Math.random() * 0.5;
+  const p = a.play();
+  if(p) p.catch(()=>{});
+ }catch(e){}
 }
 
 /* ================= COLLECTION ================= */
