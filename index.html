@@ -1,20 +1,17 @@
-<button id="playButton" onclick="toggleMusic()">
-  ▶ PLAY LIZARD SONG
-</button>
 
-<audio id="music" src="lizard-song.mp3" loop></audio>
-
-<script>
 const music = document.getElementById("music");
 const button = document.getElementById("playButton");
+const status = document.getElementById("status");
 
 async function toggleMusic() {
-  if (music.paused) {
+  music.pause();
+  music.currentTime = 0;
+
+  try {
     await music.play();
-    button.innerHTML = "⏸ PAUSE LIZARD SONG";
-  } else {
-    music.pause();
-    button.innerHTML = "▶ PLAY LIZARD SONG";
+    button.innerHTML = "🦎 PLAY AGAIN!";
+    status.innerHTML = "LIZARD MODE ACTIVATED!";
+  } catch (error) {
+    status.innerHTML = "⚠️ CHECK YOUR SONG FILE!";
   }
 }
-</script>
