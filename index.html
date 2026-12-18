@@ -1,365 +1,751 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>LIZARD BOY 🦎</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+body{
+ margin:0;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+ background:radial-gradient(circle at 50% 45%,#2e5a3d 0%,#22402f 55%,#1d3626 100%);
+ font-family:"Courier New",monospace;
+ color:#2b3b1f;
+ touch-action:manipulation;
+ user-select:none;
+ -webkit-user-select:none;
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: radial-gradient(circle, #355d40, #101a13);
-  font-family: monospace;
-  overflow: hidden;
+/* ---------- CONSOLE ---------- */
+.console{
+ width:min(100%,300px);
+ background:linear-gradient(160deg,#e4e3d6 0%,#c9c8b8 55%,#b3b2a1 100%);
+ border-radius:26px 26px 70px 26px;
+ padding:22px 20px 24px;
+ box-shadow:
+  inset 0 2px 0 #f4f3ea,
+  inset -3px -4px 8px #00000022,
+  18px 22px 0 #06100a;
 }
 
-.gameboy {
-  width: 355px;
-  max-width: 92vw;
-  padding: 25px;
-  background: linear-gradient(145deg, #e5e4ce, #a5a592);
-  border-radius: 25px 25px 55px 25px;
-  box-shadow: 12px 15px 0 #080e0a,
-              inset -5px -5px 12px #777769,
-              inset 4px 4px 10px white;
+.brand{
+ text-align:center;
+ font-size:13px;
+ letter-spacing:5px;
+ color:#4a4d44;
+ margin-bottom:16px;
 }
 
-.brand {
-  text-align: center;
-  font-size: 14px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  color: #50504b;
-  margin-bottom: 18px;
+.led{
+ display:inline-block;
+ width:7px;height:7px;
+ border-radius:50%;
+ background:#a33;
+ margin-right:8px;
+ vertical-align:middle;
+ box-shadow:0 0 6px #f44;
 }
 
-.screen-frame {
-  background: #50564b;
-  padding: 17px;
-  border-radius: 13px 13px 35px 13px;
-  box-shadow: inset 0 4px 8px #222;
+/* ---------- SCREEN ---------- */
+.screen-frame{
+ background:#565a50;
+ border-radius:14px 14px 46px 14px;
+ padding:14px;
+ box-shadow:inset 0 3px 6px #0006;
 }
 
-.screen {
-  height: 300px;
-  background: #9bbc0f;
-  border: 5px solid #306230;
-  color: #0f380f;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-  box-shadow: inset 0 0 20px #587c0a;
+.screen{
+ position:relative;
+ overflow:hidden;
+ height:290px;
+ background:#9bba0d;
+ border:3px solid #2f6a22;
+ box-shadow:inset 0 0 14px #5f7a0a;
+ padding:14px 10px;
+ text-align:center;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:space-between;
 }
 
-.screen-title {
-  font-size: 12px;
-  letter-spacing: 3px;
-  position: absolute;
-  top: 15px;
+/* LCD scanlines */
+.screen::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ background:repeating-linear-gradient(0deg,#00000012 0 1px,transparent 1px 3px);
 }
 
-.lizard {
-  font-size: 75px;
-  margin-bottom: 12px;
-  filter: drop-shadow(3px 4px 0 #587c0a);
+.screen-title{
+ font-size:11px;
+ letter-spacing:4px;
+ color:#2b4a1c;
 }
 
-#message {
-  font-size: 25px;
-  font-weight: 900;
-  margin: 5px;
-  text-align: center;
+.lizard{
+ font-size:78px;
+ line-height:1;
+ transition:transform .1s;
+}
+.lizard.pop{transform:scale(1.22) rotate(-8deg)}
+
+.message{
+ font-size:24px;
+ font-weight:bold;
+ color:#1f3a14;
+ min-height:30px;
+ line-height:1.1;
 }
 
-.counter {
-  background: #306230;
-  color: #c5e86b;
-  padding: 12px 22px;
-  margin-top: 15px;
-  border-radius: 5px;
-  font-size: 20px;
-  font-weight: bold;
+.score-box{
+ background:#2f5a2a;
+ color:#a9d020;
+ border-radius:5px;
+ padding:9px 18px;
+ font-size:20px;
+ letter-spacing:2px;
 }
 
-#rewardGif {
-  display: none;
-  position: absolute;
-  inset: 35px 8px 8px;
-  width: calc(100% - 16px);
-  height: calc(100% - 43px);
-  object-fit: contain;
-  background: #9bbc0f;
-  z-index: 5;
+.float{
+ position:absolute;
+ font-weight:bold;
+ font-size:20px;
+ color:#1f3a14;
+ pointer-events:none;
+ animation:floatUp .7s ease-out forwards;
+ z-index:2;
+}
+@keyframes floatUp{
+ from{opacity:1;transform:translateY(0)}
+ to{opacity:0;transform:translateY(-60px)}
 }
 
-#rewardGif.show {
-  display: block;
-  animation: reward 0.5s ease;
+.screen.flash{animation:flash .35s}
+@keyframes flash{
+ 0%,100%{background:#9bba0d}
+ 50%{background:#cfe84a}
 }
 
-.controls {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 28px;
+/* ---------- CONTROLS ---------- */
+.pad-row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-top:20px;
+ padding:0 2px;
 }
 
-.dpad {
-  position: relative;
-  width: 85px;
-  height: 65px;
+.dpad{position:relative;width:62px;height:62px}
+.dpad::before,.dpad::after{
+ content:"";
+ position:absolute;
+ background:#262626;
+ border-radius:4px;
+}
+.dpad::before{left:0;right:0;top:21px;height:20px}
+.dpad::after{top:0;bottom:0;left:21px;width:20px}
+
+.main-button{
+ border:0;
+ border-radius:50%;
+ width:78px;
+ height:78px;
+ background:radial-gradient(circle at 35% 30%,#d93a5a,#b0234a 70%);
+ color:#fff;
+ font:bold 13px "Courier New",monospace;
+ letter-spacing:1px;
+ box-shadow:0 6px 0 #6e1630,0 9px 8px #0005;
+ cursor:pointer;
+ transition:transform .06s,box-shadow .06s;
+}
+.main-button:active{
+ transform:translateY(5px);
+ box-shadow:0 1px 0 #6e1630;
 }
 
-.dpad::before,
-.dpad::after {
-  content: "";
-  position: absolute;
-  background: #292929;
-  border-radius: 4px;
+.pill-row{
+ display:flex;
+ justify-content:center;
+ gap:8px;
+ margin-top:18px;
+ flex-wrap:wrap;
 }
 
-.dpad::before {
-  width: 28px;
-  height: 75px;
-  left: 29px;
-  top: -5px;
+.pill{
+ border:0;
+ background:#575a5c;
+ color:#e8e8e0;
+ padding:8px 12px;
+ border-radius:20px;
+ font:12px "Courier New",monospace;
+ letter-spacing:1px;
+ cursor:pointer;
+ box-shadow:0 2px 0 #2f3133;
+}
+.pill:active{transform:translateY(2px);box-shadow:none}
+
+.footer{
+ text-align:center;
+ margin-top:14px;
+ font-size:10px;
+ letter-spacing:4px;
+ color:#6b6e63;
 }
 
-.dpad::after {
-  width: 75px;
-  height: 28px;
-  left: 5px;
-  top: 18px;
+/* ---------- POPUPS ---------- */
+.popup{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#000a;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+ z-index:5;
+}
+.popup.show{display:flex}
+
+.popup-card{
+ width:min(100%,360px);
+ max-height:86vh;
+ overflow:auto;
+ background:linear-gradient(160deg,#e4e3d6,#bdbcab);
+ border-radius:18px 18px 40px 18px;
+ padding:18px;
+ box-shadow:8px 10px 0 #06100a;
+}
+.popup-card h2{
+ text-align:center;
+ font-size:15px;
+ letter-spacing:3px;
+ margin:4px 0 14px;
 }
 
-.lizard-button {
-  background: linear-gradient(145deg, #c52b50, #80132f);
-  border: none;
-  color: white;
-  width: 85px;
-  height: 85px;
-  border-radius: 50%;
-  font-family: monospace;
-  font-weight: bold;
-  font-size: 16px;
-  box-shadow: 0 7px 0 #4c1025;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
+.meme-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+.meme-card{
+ background:#9bba0d;
+ border:3px solid #2f6a22;
+ padding:10px;
+ text-align:center;
+ font-size:11px;
+ color:#1f3a14;
+}
+.meme-card p{margin:4px 0 0}
+.meme-card img{width:100%;height:90px;object-fit:contain}
+.locked{opacity:.6}
+
+.stats{display:flex;gap:10px}
+.stat{
+ flex:1;
+ background:#9bba0d;
+ border:3px solid #2f6a22;
+ padding:8px;
+ text-align:center;
+ color:#1f3a14;
+ font-size:11px;
+}
+.stat h1{margin:4px 0 0;font-size:24px}
+
+.name-row{
+ display:flex;
+ gap:6px;
+ margin:12px 0;
+}
+.name-row input{
+ flex:1;
+ min-width:0;
+ border:3px solid #2f6a22;
+ background:#cfe06a;
+ padding:8px;
+ font:bold 14px "Courier New",monospace;
+ color:#1f3a14;
+ text-transform:uppercase;
+ outline:none;
 }
 
-.lizard-button:active {
-  transform: translateY(5px);
-  box-shadow: 0 2px 0 #4c1025;
+.board{
+ background:#9bba0d;
+ border:3px solid #2f6a22;
+ padding:6px 8px;
+ color:#1f3a14;
+ font-size:13px;
+ min-height:60px;
 }
-
-.bottom {
-  display: flex;
-  justify-content: center;
-  margin-top: 25px;
+.row{
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ padding:5px 4px;
+ border-bottom:1px dashed #4f7a28;
 }
+.row:last-child{border-bottom:0}
+.row .rk{width:28px;flex:none}
+.row .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .sc{font-weight:bold}
+.row.me{background:#2f5a2a;color:#cfe84a}
+.board-msg{text-align:center;padding:14px 0;font-size:12px}
 
-.reset {
-  background: #555;
-  color: white;
-  border: none;
-  padding: 10px 25px;
-  border-radius: 20px;
-  font-family: monospace;
-  cursor: pointer;
+.note{text-align:center;font-size:10px;margin:8px 0 0;color:#4a4d44}
+
+.popup-close{display:block;margin:16px auto 0}
+
+/* ---------- TOAST ---------- */
+.toast{
+ position:fixed;
+ left:50%;
+ top:18px;
+ transform:translate(-50%,-90px);
+ background:#2f5a2a;
+ color:#cfe84a;
+ padding:10px 16px;
+ border:3px solid #9bba0d;
+ font-weight:bold;
+ font-size:13px;
+ letter-spacing:1px;
+ z-index:10;
+ transition:transform .3s;
 }
+.toast.show{transform:translate(-50%,0)}
 
-.footer {
-  text-align: center;
-  margin-top: 18px;
-  color: #555;
-  font-size: 11px;
-  letter-spacing: 3px;
-}
-
-.shake {
-  animation: shake 0.15s;
-}
-
-.pop {
-  animation: pop 0.25s;
-}
-
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-5px); }
-  75% { transform: translateX(5px); }
-}
-
-@keyframes pop {
-  50% { transform: scale(1.35) rotate(-10deg); }
-}
-
-@keyframes reward {
-  from { transform: scale(0.3); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+@media (prefers-reduced-motion:reduce){
+ .float,.screen.flash{animation:none}
+ .lizard{transition:none}
 }
 </style>
 </head>
 
 <body>
 
-<div class="gameboy">
+<main class="console">
 
-  <div class="brand">🦎 LIZARD BOY</div>
+ <div class="brand"><span class="led"></span>LIZARD BOY</div>
 
-  <div class="screen-frame">
+ <div class="screen-frame">
+  <section class="screen" id="screen">
+   <div class="screen-title" id="rankTitle">LIZARD COLLECTION</div>
+   <div class="lizard" id="lizard">🦎</div>
+   <div class="message" id="message">READY?</div>
+   <div class="score-box">LIZARD: <span id="count">0</span></div>
+  </section>
+ </div>
 
-    <div class="screen" id="screen">
+ <div class="pad-row">
+  <div class="dpad" aria-hidden="true"></div>
+  <button class="main-button" id="lizardButton">LIZARD</button>
+ </div>
 
-      <div class="screen-title">
-        LIZARD COLLECTION
-      </div>
+ <div class="pill-row">
+  <button class="pill" id="collectionButton">COLLECTION</button>
+  <button class="pill" id="leaderboardButton">🏆 TOP</button>
+  <button class="pill" id="resetButton">RESET</button>
+ </div>
 
-      <div class="lizard" id="mainLizard">🦎</div>
+ <div class="footer">SELECT YOUR LIZARD</div>
 
-      <div id="message">READY?</div>
+</main>
 
-      <div class="counter">
-        LIZARD: <span id="count">0</span>
-      </div>
+<div class="toast" id="toast"></div>
 
-      <img
-        id="rewardGif"
-        src="lizard-meme.gif"
-        alt="Lizard meme reward"
-      >
-
-    </div>
-
-  </div>
-
-  <div class="controls">
-
-    <div class="dpad"></div>
-
-    <button class="lizard-button" onclick="pressLizard()">
-      LIZARD
-    </button>
-
-  </div>
-
-  <div class="bottom">
-    <button class="reset" onclick="resetGame()">
-      RESET GAME
-    </button>
-  </div>
-
-  <div class="footer">
-    SELECT YOUR LIZARD
-  </div>
-
+<!-- COLLECTION -->
+<div class="popup" id="collectionPopup">
+ <div class="popup-card">
+  <h2>🦎 MEME COLLECTION</h2>
+  <div class="meme-grid" id="memeGrid"></div>
+  <button class="pill popup-close" data-close="collectionPopup">BACK</button>
+ </div>
 </div>
 
-<!-- LIZARD MEME AUDIO -->
-<audio id="memeSound" src="lizard-song.mp3"
-preload="auto"></audio>
+<!-- LEADERBOARD -->
+<div class="popup" id="leaderboardPopup">
+ <div class="popup-card">
+  <h2>🏆 WORLD LEADERBOARD</h2>
+
+  <div class="stats">
+   <div class="stat">YOUR BEST<h1 id="bestScore">0</h1></div>
+   <div class="stat">YOUR RANK<h1 id="myRank">-</h1></div>
+  </div>
+
+  <div class="name-row">
+   <input id="nameInput" maxlength="12" placeholder="YOUR NAME" autocomplete="off">
+   <button class="pill" id="saveName">SAVE</button>
+  </div>
+
+  <div class="board" id="board">
+   <div class="board-msg">LOADING...</div>
+  </div>
+
+  <p class="note" id="syncNote">Top 20 lizard masters worldwide</p>
+
+  <button class="pill popup-close" data-close="leaderboardPopup">BACK</button>
+ </div>
+</div>
+
+<audio id="memeSound" src="lizard-song.mp3" preload="auto"></audio>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <script>
+/* ================= FIREBASE ================= */
+const firebaseConfig = {
+  apiKey: "AIzaSyCuBsuUslUE2dMmlzygjro-s5rHOrWJY94",
+  authDomain: "lizard-boy.firebaseapp.com",
+  databaseURL: "https://lizard-boy-default-rtdb.firebaseio.com",
+  projectId: "lizard-boy",
+  storageBucket: "lizard-boy.firebasestorage.app",
+  messagingSenderId: "558443715057",
+  appId: "1:558443715057:web:fe0b1055c565aa67948c50",
+  measurementId: "G-FPFPKF30ZP"
+};
 
+let db = null;
+try{
+ firebase.initializeApp(firebaseConfig);
+ db = firebase.database();
+}catch(e){
+ console.warn("Firebase unavailable", e);
+}
+
+/* ================= STORAGE HELPERS ================= */
+function load(key,fallback){
+ try{ const v = localStorage.getItem(key); return v === null ? fallback : v; }
+ catch(e){ return fallback; }
+}
+function save(key,val){
+ try{ localStorage.setItem(key,String(val)); }catch(e){}
+}
+
+/* ================= STATE ================= */
 let count = 0;
+let best  = Number(load("lizardBest",0));
 
-const memeSound =
-  document.getElementById("memeSound");
+let playerId = load("lizardId","");
+if(!playerId){
+ playerId = "p" + Math.random().toString(36).slice(2,10) + Date.now().toString(36);
+ save("lizardId",playerId);
+}
 
-function pressLizard() {
+let playerName = load("lizardName","");
+if(!playerName){
+ playerName = "LIZARD" + Math.floor(1000 + Math.random()*9000);
+ save("lizardName",playerName);
+}
 
-  count++;
+const memes = [
+ { name:"BABY LIZARD",      points:10,  file:"baby-lizard.gif" },
+ { name:"DANCING LIZARD",   points:25,  file:"dancing-lizard.gif" },
+ { name:"LEGENDARY LIZARD", points:50,  file:"legendary-lizard.gif" },
+ { name:"ULTIMATE LIZARD",  points:100, file:"ultimate-lizard.gif" }
+];
 
-  document.getElementById("count").textContent =
-    count;
+/* score tiers change the lizard on screen */
+const tiers = [
+ { at:0,   icon:"🦎", title:"LIZARD COLLECTION" },
+ { at:10,  icon:"🐊", title:"BABY LIZARD" },
+ { at:25,  icon:"🦖", title:"DANCING LIZARD" },
+ { at:50,  icon:"🐉", title:"LEGENDARY LIZARD" },
+ { at:100, icon:"👑", title:"ULTIMATE LIZARD" }
+];
 
-  const message =
-    document.getElementById("message");
+/* ================= ELEMENTS ================= */
+const $ = id => document.getElementById(id);
+const countEl   = $("count");
+const bestEl    = $("bestScore");
+const messageEl = $("message");
+const lizardEl  = $("lizard");
+const screenEl  = $("screen");
+const titleEl   = $("rankTitle");
+const sound     = $("memeSound");
+const toastEl   = $("toast");
 
-  const lizard =
-    document.getElementById("mainLizard");
+/* ================= UI ================= */
+function currentTier(){
+ let t = tiers[0];
+ tiers.forEach(x => { if(count >= x.at) t = x; });
+ return t;
+}
 
-  const screen =
-    document.getElementById("screen");
+function updateScores(){
+ countEl.textContent = count;
+ bestEl.textContent  = best;
+ const t = currentTier();
+ lizardEl.textContent = t.icon;
+ titleEl.textContent  = t.title;
+}
 
-  const gif =
-    document.getElementById("rewardGif");
+let toastTimer;
+function toast(text){
+ toastEl.textContent = text;
+ toastEl.classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer = setTimeout(()=>toastEl.classList.remove("show"),2200);
+}
 
-  // NORMAL LIZARD PRESS
-  message.textContent = "LIZARD +1!";
+function floatPlus(){
+ const f = document.createElement("div");
+ f.className = "float";
+ f.textContent = "+1";
+ f.style.left = (35 + Math.random()*30) + "%";
+ f.style.top  = "45%";
+ screenEl.appendChild(f);
+ setTimeout(()=>f.remove(),700);
+}
 
-  lizard.classList.remove("pop");
-  void lizard.offsetWidth;
-  lizard.classList.add("pop");
+const cheers = ["GO GO!","NICE!","LIZARD POWER!","KEEP GOING!","WOW!","SNAP!"];
 
-  screen.classList.remove("shake");
-  void screen.offsetWidth;
-  screen.classList.add("shake");
+function pressLizard(){
+ count++;
 
-  // PLAY MEME SOUND FROM BEGINNING
-  memeSound.pause();
-  memeSound.currentTime = 0;
+ const unlocked = memes.find(m => m.points === count);
 
-  memeSound.play().catch(error => {
-    console.log("Audio playback error:", error);
-    message.textContent = "CHECK SONG FILE!";
-  });
+ if(count > best){
+  best = count;
+  save("lizardBest",best);
+  scheduleSync();
+ }
 
-  // 50 LIZARD REWARD
-  if (count === 50) {
+ updateScores();
 
-    message.textContent = "50 LIZARDS!!!";
+ if(unlocked){
+  messageEl.textContent = "UNLOCKED!";
+  toast("NEW MEME: " + unlocked.name);
+  screenEl.classList.remove("flash");
+  void screenEl.offsetWidth;
+  screenEl.classList.add("flash");
+  if(navigator.vibrate) navigator.vibrate(60);
+ }else{
+  messageEl.textContent = cheers[count % cheers.length];
+ }
 
-    lizard.style.visibility = "hidden";
+ floatPlus();
 
-    gif.style.display = "block";
+ lizardEl.classList.remove("pop");
+ void lizardEl.offsetWidth;
+ lizardEl.classList.add("pop");
+ setTimeout(()=>lizardEl.classList.remove("pop"),160);
 
-    gif.classList.remove("show");
-    void gif.offsetWidth;
-    gif.classList.add("show");
+ if(sound){
+  sound.pause();
+  sound.currentTime = 0;
+  sound.play().catch(()=>{});
+ }
+}
 
-    // Restart GIF animation
-    gif.src = "lizard-meme.gif?t=" + Date.now();
+/* ================= COLLECTION ================= */
+function renderCollection(){
+ const grid = $("memeGrid");
+ grid.innerHTML = "";
+
+ memes.forEach(m=>{
+  const unlocked = best >= m.points;
+  const card = document.createElement("div");
+  card.className = "meme-card" + (unlocked ? "" : " locked");
+
+  if(unlocked){
+   const img = document.createElement("img");
+   img.src = m.file;
+   img.alt = m.name;
+   const b = document.createElement("b");
+   b.textContent = m.name;
+   const p = document.createElement("p");
+   p.textContent = "UNLOCKED ✓";
+   card.append(img,b,p);
+  }else{
+   card.innerHTML =
+    `<div style="font-size:50px;padding:14px">🔒</div>
+     <b>${m.name}</b><p>UNLOCK AT ${m.points}</p>`;
   }
-
+  grid.appendChild(card);
+ });
 }
 
-// RESET GAME
-function resetGame() {
+/* ================= CLOUD SYNC ================= */
+let syncTimer = null;
 
-  count = 0;
-
-  document.getElementById("count").textContent = "0";
-
-  document.getElementById("message").textContent =
-    "READY?";
-
-  document.getElementById("mainLizard").style.visibility =
-    "visible";
-
-  const gif = document.getElementById("rewardGif");
-
-  gif.classList.remove("show");
-  gif.style.display = "none";
-
-  memeSound.pause();
-  memeSound.currentTime = 0;
-
+function scheduleSync(){
+ clearTimeout(syncTimer);
+ syncTimer = setTimeout(syncScore,1200);
 }
 
+function syncScore(){
+ if(!db || best <= 0) return;
+
+ db.ref("scores/" + playerId).transaction(cur=>{
+  const old = cur && typeof cur.score === "number" ? cur.score : 0;
+  return {
+   name: playerName,
+   score: Math.max(old,best),
+   t: firebase.database.ServerValue.TIMESTAMP
+  };
+ }).catch(err=>{
+  console.warn("Sync failed",err);
+ });
+}
+
+/* pull own cloud best so progress follows the player */
+function pullOwnBest(){
+ if(!db) return;
+ db.ref("scores/" + playerId + "/score").once("value").then(s=>{
+  const v = s.val();
+  if(typeof v === "number" && v > best){
+   best = v;
+   save("lizardBest",best);
+   updateScores();
+  }
+ }).catch(()=>{});
+}
+
+/* ================= LEADERBOARD ================= */
+let boardRef = null;
+
+function renderBoard(entries){
+ const board = $("board");
+ board.innerHTML = "";
+
+ if(!entries.length){
+  const m = document.createElement("div");
+  m.className = "board-msg";
+  m.textContent = "NO SCORES YET. BE FIRST!";
+  board.appendChild(m);
+  $("myRank").textContent = "-";
+  return;
+ }
+
+ let myRank = "-";
+
+ entries.forEach((e,i)=>{
+  const row = document.createElement("div");
+  row.className = "row" + (e.id === playerId ? " me" : "");
+  if(e.id === playerId) myRank = "#" + (i+1);
+
+  const medal = ["🥇","🥈","🥉"][i] || (i+1) + ".";
+
+  const rk = document.createElement("span");
+  rk.className = "rk";
+  rk.textContent = medal;
+
+  const nm = document.createElement("span");
+  nm.className = "nm";
+  nm.textContent = e.name;
+
+  const sc = document.createElement("span");
+  sc.className = "sc";
+  sc.textContent = e.score;
+
+  row.append(rk,nm,sc);
+  board.appendChild(row);
+ });
+
+ $("myRank").textContent = myRank;
+}
+
+function openLeaderboard(){
+ $("nameInput").value = playerName;
+ updateScores();
+
+ if(!db){
+  $("board").innerHTML = '<div class="board-msg">OFFLINE. LEADERBOARD UNAVAILABLE.</div>';
+  return;
+ }
+
+ syncScore();
+
+ boardRef = db.ref("scores").orderByChild("score").limitToLast(20);
+ boardRef.on("value",snap=>{
+  const list = [];
+  snap.forEach(c=>{
+   const v = c.val();
+   if(v && typeof v.score === "number"){
+    list.push({ id:c.key, name:String(v.name || "LIZARD").slice(0,12), score:v.score });
+   }
+  });
+  list.sort((a,b)=>b.score-a.score);
+  renderBoard(list);
+  $("syncNote").textContent = "Top 20 lizard masters worldwide";
+ },err=>{
+  $("board").innerHTML = '<div class="board-msg">COULD NOT LOAD. CHECK CONNECTION.</div>';
+  console.warn(err);
+ });
+}
+
+function stopBoard(){
+ if(boardRef){ boardRef.off(); boardRef = null; }
+}
+
+$("saveName").addEventListener("click",()=>{
+ const n = $("nameInput").value.trim().toUpperCase().replace(/[^A-Z0-9 _-]/g,"").slice(0,12);
+ if(!n){ toast("ENTER A NAME"); return; }
+ playerName = n;
+ save("lizardName",n);
+ $("nameInput").value = n;
+ if(best > 0) syncScore();
+ toast("NAME SAVED: " + n);
+});
+
+/* ================= POPUPS ================= */
+function openPopup(id){
+ if(id === "collectionPopup") renderCollection();
+ if(id === "leaderboardPopup") openLeaderboard();
+ $(id).classList.add("show");
+}
+
+function closePopup(id){
+ if(id === "leaderboardPopup") stopBoard();
+ $(id).classList.remove("show");
+}
+
+/* ================= EVENTS ================= */
+$("lizardButton").addEventListener("click",pressLizard);
+$("collectionButton").addEventListener("click",()=>openPopup("collectionPopup"));
+$("leaderboardButton").addEventListener("click",()=>openPopup("leaderboardPopup"));
+
+$("resetButton").addEventListener("click",()=>{
+ count = 0;
+ updateScores();
+ messageEl.textContent = "READY?";
+ toast("NEW RUN! BEST IS KEPT");
+});
+
+document.querySelectorAll("[data-close]").forEach(btn=>{
+ btn.addEventListener("click",()=>closePopup(btn.dataset.close));
+});
+
+document.querySelectorAll(".popup").forEach(popup=>{
+ popup.addEventListener("click",e=>{
+  if(e.target === popup) closePopup(popup.id);
+ });
+});
+
+/* keyboard: space / enter taps the lizard when no popup is open */
+document.addEventListener("keydown",e=>{
+ if(document.querySelector(".popup.show")) return;
+ if(e.target.tagName === "INPUT") return;
+ if(e.code === "Space" || e.code === "Enter"){
+  e.preventDefault();
+  pressLizard();
+ }
+});
+
+/* flush pending score when leaving the page */
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden) syncScore();
+});
+
+updateScores();
+pullOwnBest();
 </script>
 
 </body>
